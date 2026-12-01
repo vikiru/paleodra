@@ -9,7 +9,7 @@ export function DinoDexHeader() {
 
   return (
     <div className="mb-6">
-      <h1 className="text-4xl font-heading font-bold sm:text-5xl">DinoDex</h1>
+      <h1 className="font-heading text-4xl font-bold sm:text-5xl">DinoDex</h1>
       <p className="mt-4 text-lg text-muted-foreground">Complete encyclopedia of all dinosaur species</p>
       <div className="mt-2 flex flex-wrap gap-4 text-sm">
         <div className="flex items-center gap-2">

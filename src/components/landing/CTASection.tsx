@@ -1,9 +1,10 @@
 import Link from 'next/link';
+
 import { Button } from '@/components/ui/button';
 
 export default function CTASection() {
   return (
-    <section className="bg-linear-to-r from-primary-700 to-primary-800 py-16">
+    <section className="from-primary-700 to-primary-800 bg-linear-to-r py-16">
       <div className="container mx-auto px-4 text-center">
         <h2 className="mb-4 font-heading text-3xl font-bold text-primary sm:text-4xl">Ready to Start Your Journey?</h2>
         <p className="mb-8 text-lg">Discover, learn, and explore the fascinating world of dinosaurs</p>

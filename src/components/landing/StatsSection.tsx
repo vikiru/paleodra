@@ -7,10 +7,10 @@ const STATS = [
 
 export default function StatsSection() {
   return (
-    <section className="py-16 bg-oklch(var(--secondary)/0.05)">
+    <section className="bg-secondary/5 py-16">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-5xl">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {STATS.map((stat) => (
               <StatsCard key={stat.label} label={stat.label} value={stat.value} />
             ))}

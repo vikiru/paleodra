@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+
 import { type PaginationData, usePagination } from '@/hooks/usePagination';
 
 type PaginationScrollData<T> = PaginationData<T> & {
@@ -14,12 +15,13 @@ export function usePaginationScroll<T>(
   scrollAreaRef?: React.RefObject<HTMLDivElement | null>,
 ): PaginationScrollData<T> {
   const pagination = usePagination<T>(items, itemsPerPage);
+  const { goToPage, nextPage, previousPage, resetToFirstPage } = pagination;
   const previousItemsRef = useRef<T[]>([]);
   const [isChangingPage, setIsChangingPage] = useState(false);
 
   const scrollToTop = useCallback(() => {
     if (scrollAreaRef?.current) {
-      const viewport = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]') as HTMLElement;
+      const viewport = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
       if (viewport) {
         viewport.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -29,36 +31,36 @@ export function usePaginationScroll<T>(
   const handlePageChange = useCallback(
     (page: number) => {
       setIsChangingPage(true);
-      pagination.goToPage(page);
+      goToPage(page);
       scrollToTop();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       // Brief loading state for smooth transition
       setTimeout(() => setIsChangingPage(false), 300);
     },
-    [pagination.goToPage, scrollToTop],
+    [goToPage, scrollToTop],
   );
 
   const handleNextPage = useCallback(() => {
     setIsChangingPage(true);
-    pagination.nextPage();
+    nextPage();
     scrollToTop();
     setTimeout(() => setIsChangingPage(false), 300);
-  }, [pagination.nextPage, scrollToTop]);
+  }, [nextPage, scrollToTop]);
 
   const handlePreviousPage = useCallback(() => {
     setIsChangingPage(true);
-    pagination.previousPage();
+    previousPage();
     scrollToTop();
     setTimeout(() => setIsChangingPage(false), 300);
-  }, [pagination.previousPage, scrollToTop]);
+  }, [previousPage, scrollToTop]);
 
   useEffect(() => {
     if (previousItemsRef.current !== items) {
-      pagination.resetToFirstPage();
+      resetToFirstPage();
       scrollToTop();
       previousItemsRef.current = items;
     }
-  }, [items, pagination.resetToFirstPage, scrollToTop]);
+  }, [items, resetToFirstPage, scrollToTop]);
 
   return {
     ...pagination,

@@ -1,10 +1,11 @@
+import type { Dinosaur } from '@/types/Dinosaur';
+import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
+import type { SearchIndex } from '@/types/SearchIndex';
+
 import { fetchData } from '@/lib/utils/fetchData';
 import { processDinosaurData } from '@/lib/utils/processDinosaurData';
 import { checkFileExists, readFile } from '@/lib/utils/readFile';
 import { writeData } from '@/lib/utils/writeData';
-import type { Dinosaur } from '@/types/Dinosaur';
-import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
-import type { SearchIndex } from '@/types/SearchIndex';
 
 async function main() {
   const filesExist: boolean[] = await Promise.all([
@@ -52,17 +53,20 @@ async function main() {
   }
 
   console.log('Writing data to files...');
-  await writeData<Dinosaur[]>(sortedDinos, 'dinosaurs.json');
+  await writeData(sortedDinos, 'dinosaurs.json');
 
   if (!searchIndexFileExists) {
-    await writeData<SearchIndex[]>(searchIndex, 'searchIndex.json');
+    await writeData(searchIndex, 'searchIndex.json');
   }
 
   if (!dinoMetadataFileExists) {
-    await writeData<DinosaurMetadata[]>(dinoMetadata, 'dinoMetadata.json');
+    await writeData(dinoMetadata, 'dinoMetadata.json');
   }
 
   console.log('Finished writing data to files.');
 }
 
-main();
+main().catch((error: unknown) => {
+  console.error('Failed to generate dinosaur data', error);
+  process.exitCode = 1;
+});

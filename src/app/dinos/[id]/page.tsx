@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
 import { ClassificationSection } from '@/components/dino-details/ClassificationSection';
 import { DescriptionSection } from '@/components/dino-details/DescriptionSection';
 import { DinoTracker } from '@/components/dino-details/DinoTracker';
@@ -9,7 +11,7 @@ import { ImageSection } from '@/components/dino-details/ImageSection';
 import { SourceSection } from '@/components/dino-details/SourceSection';
 import { Button } from '@/components/ui/button';
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const dino = await getDinosaurData(id);
 
@@ -39,7 +41,7 @@ async function getDinosaurData(id: string) {
   return dino || null;
 }
 
-export default async function DinoPage({ params }: { params: { id: string } }) {
+export default async function DinoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const dino = await getDinosaurData(id);
 
@@ -50,7 +52,7 @@ export default async function DinoPage({ params }: { params: { id: string } }) {
   return (
     <div className="min-h-screen bg-background">
       <DinoTracker dinoId={parseInt(id, 10)} />
-      <div className="w-full px-4 py-8 sm:px-6 lg:px-8 sm:py-12">
+      <div className="w-full px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="w-full">
           <Button asChild className="mb-8" variant="ghost">
             <Link href="/dinodex">← Back to DinoDex</Link>

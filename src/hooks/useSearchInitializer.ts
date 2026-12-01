@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
+
 import searchIndexData from '@/data/searchIndex.json';
 import { useSearchStore } from '@/store/searchStore';
-import type { SearchIndex } from '@/types/SearchIndex';
 
 export function useSearchInitializer() {
   const initializeSearch = useSearchStore((state) => state.initializeSearch);
@@ -9,8 +9,7 @@ export function useSearchInitializer() {
 
   useEffect(() => {
     if (!isInitialized) {
-      const searchIndex = searchIndexData as SearchIndex[];
-      initializeSearch(searchIndex);
+      initializeSearch(searchIndexData);
     }
   }, [initializeSearch, isInitialized]);
 

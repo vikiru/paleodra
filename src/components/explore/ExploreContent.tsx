@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+
 import { PaginatedDinoGrid } from '@/components/dinodex/PaginatedDinoGrid';
 import { SearchFilters } from '@/components/explore/SearchFilters';
 import { EmptyResults } from '@/components/search/EmptyResults';
@@ -16,10 +17,10 @@ export function ExploreContent() {
   }, [resetFilters]);
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 sm:py-12">
+    <div className="w-full px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <div className="mx-auto max-w-full">
         <div className="mb-8">
-          <h1 className="mb-2 text-4xl font-heading font-bold sm:text-5xl">Explore Dinosaurs</h1>
+          <h1 className="mb-2 font-heading text-4xl font-bold sm:text-5xl">Explore Dinosaurs</h1>
           <p className="mt-4 text-lg text-muted-foreground">Discover and learn about amazing prehistoric creatures</p>
         </div>
         <SearchFilters />

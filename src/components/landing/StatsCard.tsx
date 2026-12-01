@@ -9,8 +9,8 @@ export default function StatsCard({ value, label }: StatsCardProps) {
   return (
     <Card className="bg-background">
       <CardContent className="p-6 text-center">
-        <div className="text-3xl font-bold text-primary mb-2">{value}</div>
-        <CardDescription className="text-sm sm:text-base font-medium text-muted-foreground">{label}</CardDescription>
+        <div className="mb-2 text-3xl font-bold text-primary">{value}</div>
+        <CardDescription className="text-sm font-medium text-muted-foreground sm:text-base">{label}</CardDescription>
       </CardContent>
     </Card>
   );

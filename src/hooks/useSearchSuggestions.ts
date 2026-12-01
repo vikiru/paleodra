@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import dinoMetadata from '@/data/dinoMetadata.json';
-import { useStaticSearch } from '@/hooks/useStaticSearch';
-import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
+
 import type { SearchIndex } from '@/types/SearchIndex';
 
-const dinosaursData = dinoMetadata as unknown as DinosaurMetadata[];
+import dinoMetadata from '@/data/dinoMetadata.json';
+import { useStaticSearch } from '@/hooks/useStaticSearch';
+
+const dinosaursData = dinoMetadata;
 
 type SearchSuggestionData = {
   suggestions: Array<SearchIndex>;

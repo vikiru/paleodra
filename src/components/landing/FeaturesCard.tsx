@@ -12,7 +12,7 @@ export default function FeaturesCard({ title, description, icon }: FeatureCardPr
       <CardContent className="p-6 text-center">
         <div className="mb-4 text-4xl">{icon}</div>
         <h3 className="mb-2 font-heading text-xl font-semibold text-primary">{title}</h3>
-        <CardDescription className="text-sm sm:text-base font-medium text-muted-foreground">
+        <CardDescription className="text-sm font-medium text-muted-foreground sm:text-base">
           {description}
         </CardDescription>
       </CardContent>

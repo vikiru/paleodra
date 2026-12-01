@@ -2,9 +2,11 @@ import { Clock, Footprints, HelpCircle, Utensils } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { memo } from 'react';
+
+import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
+
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
 
 type DinoCardProps = {
   dino: DinosaurMetadata & { isUndiscovered?: boolean };
@@ -25,11 +27,11 @@ export const DinoCard = memo(function DinoCard({ dino }: DinoCardProps) {
               <HelpCircle className="h-16 w-16 text-muted-foreground/50" />
             </div>
           ) : (
-            <div className="relative w-full h-full">
+            <div className="relative h-full w-full">
               {dino.imageURL ? (
-                <Image alt={dino.name} className="rounded-t-xl object-fit" fill src={dino.imageURL} />
+                <Image alt={dino.name} className="rounded-t-xl" fill src={dino.imageURL} />
               ) : (
-                <div className="w-full h-full bg-muted/20 rounded-t-xl" />
+                <div className="h-full w-full rounded-t-xl bg-muted/20" />
               )}
             </div>
           )}
@@ -41,19 +43,19 @@ export const DinoCard = memo(function DinoCard({ dino }: DinoCardProps) {
 
       {/* Content Section */}
       <CardHeader className="px-4 pb-2">
-        <CardTitle className="text-lg font-heading font-bold leading-tight sm:text-xl">
+        <CardTitle className="font-heading text-lg leading-tight font-bold sm:text-xl">
           {isUndiscovered ? (
             <span className="text-muted-foreground">Undiscovered Species</span>
           ) : (
             <Link
-              className="after:absolute after:inset-0 hover:text-primary transition-colors"
+              className="transition-colors after:absolute after:inset-0 hover:text-primary"
               href={`/dinos/${dino.id}`}
             >
               {dino.name}
             </Link>
           )}
         </CardTitle>
-        <CardDescription className="text-xs text-muted-foreground sm:text-xs capitalize flex items-center">
+        <CardDescription className="flex items-center text-xs text-muted-foreground capitalize sm:text-xs">
           <Clock className="mr-1 h-2.5 w-2.5 shrink-0 sm:h-3 sm:w-3" />
           <span>
             {isUndiscovered || dino.temporalRange === 'Unknown' ? 'Unknown Era' : dino.temporalRange || 'Unknown'}
@@ -64,13 +66,13 @@ export const DinoCard = memo(function DinoCard({ dino }: DinoCardProps) {
       {/* Badges */}
       <CardContent className="px-4 pt-0">
         <div className="flex items-start gap-1.5 sm:gap-2">
-          <Badge className="capitalize shrink-0" variant={isUndiscovered ? 'outline' : 'default'}>
+          <Badge className="shrink-0 capitalize" variant={isUndiscovered ? 'outline' : 'default'}>
             <Utensils className="mr-1.5 h-3 w-3" />
-            <span className="truncate max-w-20 sm:max-w-none">{isUndiscovered ? 'Unknown' : dino.diet}</span>
+            <span className="max-w-20 truncate sm:max-w-none">{isUndiscovered ? 'Unknown' : dino.diet}</span>
           </Badge>
-          <Badge className="capitalize shrink-0" variant={isUndiscovered ? 'outline' : 'secondary'}>
+          <Badge className="shrink-0 capitalize" variant={isUndiscovered ? 'outline' : 'secondary'}>
             <Footprints className="mr-1.5 h-3 w-3" />
-            <span className="truncate max-w-20 sm:max-w-none">{isUndiscovered ? 'Unknown' : dino.locomotionType}</span>
+            <span className="max-w-20 truncate sm:max-w-none">{isUndiscovered ? 'Unknown' : dino.locomotionType}</span>
           </Badge>
         </div>
       </CardContent>

@@ -1,6 +1,9 @@
 'use client';
 
 import { memo, useMemo, useRef } from 'react';
+
+import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
+
 import { DinoGrid } from '@/components/dinodex/DinoGrid';
 import {
   Pagination,
@@ -13,7 +16,6 @@ import {
 } from '@/components/ui/pagination';
 import { Spinner } from '@/components/ui/spinner';
 import { usePaginationScroll } from '@/hooks/usePaginationScroll';
-import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
 
 type PaginatedDinoGridProps = {
   dinosaurs: DinosaurMetadata[];
@@ -78,14 +80,14 @@ export const PaginatedDinoGrid = memo(function PaginatedDinoGrid({
   return (
     <div className="relative" ref={scrollAreaRef}>
       {isChangingPage && (
-        <div className="h-[600px] max-h-[calc(100vh-17rem)] pr-4 flex items-center justify-center">
+        <div className="flex h-[600px] max-h-[calc(100vh-17rem)] items-center justify-center pr-4">
           <Spinner />
         </div>
       )}
       <DinoGrid dinosaurs={currentItems} />
       {totalPages > 1 && (
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-6">
-          <div className="text-gray-500 text-sm dark:text-gray-400 whitespace-nowrap px-2 sm:px-0">
+        <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="px-2 text-sm whitespace-nowrap text-gray-500 sm:px-0 dark:text-gray-400">
             Showing {startIndex + 1}-{startIndex + currentItems.length} of {dinosaurs.length} dinosaurs
           </div>
           <div className="overflow-x-auto" id="pagination-controls">
@@ -100,13 +102,13 @@ export const PaginatedDinoGrid = memo(function PaginatedDinoGrid({
 
                 {paginationItems.map((value, index) => (
                   <PaginationItem key={value === 'ellipsis' ? `ellipsis-${index}` : `page-${value}`}>
-                    {value === 'ellipsis' ? (
+                    {typeof value !== 'number' ? (
                       <PaginationEllipsis />
                     ) : (
                       <PaginationLink
-                        className="cursor-pointer text-xs sm:text-sm min-w-8 sm:min-w-10"
+                        className="min-w-8 cursor-pointer text-xs sm:min-w-10 sm:text-sm"
                         isActive={currentPage === value}
-                        onClick={() => handlePageChange(value as number)}
+                        onClick={() => handlePageChange(value)}
                       >
                         {value}
                       </PaginationLink>

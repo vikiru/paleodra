@@ -26,7 +26,7 @@ export default function FeaturesSection() {
           <h2 className="mb-4 font-heading text-3xl font-bold text-primary sm:text-4xl">
             Explore the Age of Dinosaurs
           </h2>
-          <p className="mb-12 text-lg text-oklch(var(--text)/0.8)">
+          <p className="mb-12 text-lg text-foreground/80">
             From the mighty T-Rex to the gentle Brachiosaurus, discover the incredible diversity of these ancient
             creatures.
           </p>

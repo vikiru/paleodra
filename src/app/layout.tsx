@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+
 import { Amaranth, DM_Sans, Gotu } from 'next/font/google';
+
 import './globals.css';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
@@ -86,10 +88,10 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`antialiased ${heading.variable} ${body.variable} ${logo.variable} flex min-h-screen flex-col bg-oklch(var(--background)) text-oklch(var(--text)) antialiased`}
+        className={`${heading.variable} ${body.variable} ${logo.variable} flex min-h-screen flex-col bg-background text-foreground antialiased`}
       >
         <Navbar />
-        <main className="flex-1 flex flex-col" suppressHydrationWarning>
+        <main className="flex flex-1 flex-col" suppressHydrationWarning>
           {children}
         </main>
         <Footer />

@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
+
 import dinoMetadata from '@/data/dinoMetadata.json';
 import { useDinoStore } from '@/store/dinoStore';
-import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
 
-const dinosaursData = dinoMetadata as unknown as DinosaurMetadata[];
+const dinosaursData = dinoMetadata;
 
 type DiscoveryTrackingData = {
   totalSeenCount: number;

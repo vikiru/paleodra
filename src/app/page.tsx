@@ -5,7 +5,7 @@ import StatsSection from '@/components/landing/StatsSection';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-oklch(var(--background)) text-oklch(var(--text))">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Hero Section */}
       <HeroSection />
 

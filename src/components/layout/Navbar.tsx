@@ -3,9 +3,11 @@
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+
 import ThemeProvider from '@/components/providers/ThemeProvider';
 import { Button } from '@/components/ui/button';
 import { useMobileNav } from '@/hooks/useMobileNav';
+
 import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -19,7 +21,7 @@ export function Navbar() {
         <div className="w-full px-2 sm:px-4">
           <div className="flex h-16 items-center justify-between">
             <Logo />
-            <nav aria-label="Main navigation" className="hidden lg:flex items-center space-x-6 lg:space-x-8">
+            <nav aria-label="Main navigation" className="hidden items-center space-x-6 lg:flex lg:space-x-8">
               {/* Nav links */}
               {['Home', 'Explore', 'DinoDex'].map((name) => {
                 const href = name === 'Home' ? '/' : `/${name.toLowerCase()}`;
@@ -52,7 +54,7 @@ export function Navbar() {
           {isOpen && (
             <nav
               aria-label="Mobile navigation"
-              className="absolute left-0 right-0 z-50 bg-background px-2 sm:px-4 pb-4 shadow-lg lg:hidden transform transition-all duration-300 ease-in-out"
+              className="absolute right-0 left-0 z-50 transform bg-background px-2 pb-4 shadow-lg transition-all duration-300 ease-in-out sm:px-4 lg:hidden"
               style={{
                 transform: isOpen ? 'translateX(0)' : 'translateX(100%)',
               }}
@@ -62,7 +64,7 @@ export function Navbar() {
                   const href = name === 'Home' ? '/' : `/${name.toLowerCase()}`;
                   return (
                     <Link
-                      className="block py-2 px-3 rounded-md hover:bg-accent transition-all duration-200 transform hover:translate-x-1"
+                      className="block transform rounded-md px-3 py-2 transition-all duration-200 hover:translate-x-1 hover:bg-accent"
                       href={href}
                       key={name.toLowerCase()}
                       onClick={closeMenu}

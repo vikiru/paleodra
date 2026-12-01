@@ -1,11 +1,12 @@
 import Link from 'next/link';
+
 import { Button } from '@/components/ui/button';
 
 export default function HeroSection() {
   return (
     <section className="flex min-h-screen items-center justify-center bg-background py-20">
       <div className="container px-4 text-center">
-        <h1 className="mb-6 font-heading text-5xl font-bold leading-tight text-foreground text-balance sm:text-6xl md:text-7xl lg:text-8xl">
+        <h1 className="mb-6 font-heading text-5xl leading-tight font-bold text-balance text-foreground sm:text-6xl md:text-7xl lg:text-8xl">
           Discover the <span className="logo gradient">Prehistoric World</span>
         </h1>
 

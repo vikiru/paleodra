@@ -1,9 +1,9 @@
-export type ClassType = 'Class' | 'Subclass' | string;
-export type OrderType = 'Infraorder' | 'Order' | 'Suborder' | string;
-export type FamilyType = 'Family' | 'Subfamily' | 'Superfamily' | string;
-export type TribeType = 'Subtribe' | 'Tribe' | string;
-export type GenusType = 'Genus' | string;
-export type SpeciesType = 'Species' | string;
+export type ClassType = string;
+export type OrderType = string;
+export type FamilyType = string;
+export type TribeType = string;
+export type GenusType = string;
+export type SpeciesType = string;
 
 export type ClassInfo = {
   classType: ClassType;

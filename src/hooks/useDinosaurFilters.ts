@@ -1,10 +1,12 @@
 import { useMemo } from 'react';
+
+import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
+
 import dinoMetadata from '@/data/dinoMetadata.json';
 import { useStaticSearch } from '@/hooks/useStaticSearch';
 import { useSearchStore } from '@/store/searchStore';
-import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
 
-const dinosaursData = dinoMetadata as unknown as DinosaurMetadata[];
+const dinosaursData = dinoMetadata;
 
 type DinosaurFilterData = {
   filteredDinosaurs: DinosaurMetadata[];

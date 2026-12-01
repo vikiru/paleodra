@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const DATA_DIR = path.resolve(process.cwd(), './src/data');
 
-export async function writeData<T>(data: T, fileName: string): Promise<void> {
+export async function writeData(data: unknown, fileName: string): Promise<void> {
   try {
     const location = path.join(DATA_DIR, fileName);
     await fs.promises.mkdir(DATA_DIR, { recursive: true });
