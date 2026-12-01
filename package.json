@@ -84,7 +84,7 @@
     "postcss": "^8.5.33",
     "react-scan": "^0.4.3",
     "semantic-release": "^24.2.9",
-    "tailwindcss": "^4.1.18",
+    "tailwindcss": "^4.3.5",
     "tailwindcss-debug-screens": "^3.0.1",
     "tsrs": "7.1.0-beta.tsrs5",
     "tsx": "^4.21.0",
