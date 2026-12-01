@@ -1,8 +1,8 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 *.md
 plans
-
 todos.md
+
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 src/data/*
 !src/data/.gitkeep
 
@@ -43,7 +43,6 @@ yarn-error.log*
 # vercel
 .vercel
 
-.vscode
 
 # typescript
 *.tsbuildinfo
@@ -82,8 +81,7 @@ skills-lock.json
 .claude
 .continue
 .trae
-.cline 
-.agent
+.cline
 .amazonq
 .augment
 .clinerules

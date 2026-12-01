@@ -11,8 +11,8 @@
   <a href="https://github.com/vikiru/paleodra/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-aqua" alt="MIT License Badge"/>
   </a>
-  <a href="https://biomejs.dev">
-    <img alt="Static Badge" src="https://img.shields.io/badge/Formatted_with-Biome-60a5fa?style=flat&logo=biome">
+  <a href="https://oxc.rs/docs/guide/usage/formatter.html">
+    <img alt="Formatted with Oxfmt" src="https://img.shields.io/badge/Formatted_with-Oxfmt-60a5fa?style=flat">
   </a>
   <a href="https://github.com/vikiru/paleodra/releases">
     <img src="https://img.shields.io/github/v/release/vikiru/paleodra" alt="Release"/>
@@ -122,13 +122,13 @@ pnpm build
 pnpm start
 ```
 
-4. Lint files using [Biome](https://biomejs.dev).
+4. Lint files using [Oxlint](https://oxc.rs/docs/guide/usage/linter.html).
 
 ```bash
 pnpm lint
 ```
 
-5. Format files using [Biome](https://biomejs.dev).
+5. Format files using [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html).
 
 ```bash
 pnpm format
