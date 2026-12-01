@@ -42,7 +42,7 @@
     "embla-carousel-react": "^8.6.0",
     "es-toolkit": "^1.43.0",
     "flexsearch": "^0.8.212",
-    "immer": "^11.1.0",
+    "immer": "^11.2.10",
     "lodash": "^4.17.21",
     "lucide-react": "^0.525.0",
     "next": "15.5.9",
