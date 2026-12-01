@@ -215,7 +215,7 @@ importers:
         version: 4.1.18
       '@tailwindcss/typography':
         specifier: ^0.5.20
-        version: 0.5.20(tailwindcss@4.1.18)
+        version: 0.5.20(tailwindcss@4.3.5)
       '@types/cli-progress':
         specifier: ~3.11.6
         version: 3.11.6
@@ -271,11 +271,11 @@ importers:
         specifier: ^24.2.9
         version: 24.2.9(supports-color@7.2.0)(typescript@5.9.3)
       tailwindcss:
-        specifier: ^4.1.18
-        version: 4.1.18
+        specifier: ^4.3.5
+        version: 4.3.5
       tailwindcss-debug-screens:
         specifier: ^3.0.1
-        version: 3.0.1(tailwindcss@4.1.18)
+        version: 3.0.1(tailwindcss@4.3.5)
       tsrs:
         specifier: 7.1.0-beta.tsrs5
         version: 7.1.0-beta.tsrs5
@@ -6054,10 +6054,10 @@ snapshots:
       postcss: 8.5.33
       tailwindcss: 4.1.18
 
-  '@tailwindcss/typography@0.5.20(tailwindcss@4.1.18)':
+  '@tailwindcss/typography@0.5.20(tailwindcss@4.3.5)':
     dependencies:
       postcss-selector-parser: 6.1.6
-      tailwindcss: 4.1.18
+      tailwindcss: 4.3.5
 
   '@tanstack/react-virtual@3.13.13(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
@@ -8002,9 +8002,9 @@ snapshots:
 
   tailwind-merge@3.4.0: {}
 
-  tailwindcss-debug-screens@3.0.1(tailwindcss@4.1.18):
+  tailwindcss-debug-screens@3.0.1(tailwindcss@4.3.5):
     dependencies:
-      tailwindcss: 4.1.18
+      tailwindcss: 4.3.5
 
   tailwindcss@4.1.18: {}
 
