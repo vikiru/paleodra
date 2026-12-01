@@ -76,7 +76,7 @@
     "@typescript/native-preview": "7.0.0-dev.20251220.1",
     "dotenv": "^17.2.3",
     "globals": "^16.5.0",
-    "knip": "^5.76.1",
+    "knip": "^6.48.0",
     "lefthook": "^2.0.12",
     "oxfmt": "^0.78.0",
     "oxlint": "^1.95.0",
