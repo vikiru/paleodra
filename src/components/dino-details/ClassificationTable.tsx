@@ -1,6 +1,8 @@
 import { memo } from 'react';
-import { useClassificationTable } from '@/hooks/useClassificationTable';
+
 import type { ClassificationInfo } from '@/types/ClassificationInfo';
+
+import { useClassificationTable } from '@/hooks/useClassificationTable';
 
 type ClassificationTableProps = {
   classificationInfo: ClassificationInfo;
@@ -21,10 +23,10 @@ export const ClassificationTable = memo(function ClassificationTable({ classific
             id={`item-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
             key={`${item.label}-${item.value}`}
           >
-            <div className="bg-gray-50 px-4 py-3.5 text-sm font-semibold text-gray-600 dark:bg-gray-700 dark:text-gray-200 sm:px-6">
+            <div className="bg-gray-50 px-4 py-3.5 text-sm font-semibold text-gray-600 sm:px-6 dark:bg-gray-700 dark:text-gray-200">
               {item.label}
             </div>
-            <div className="col-span-2 px-4 py-3.5 text-sm font-medium text-gray-900 dark:text-gray-50 sm:px-6">
+            <div className="col-span-2 px-4 py-3.5 text-sm font-medium text-gray-900 sm:px-6 dark:text-gray-50">
               {item.label.toLowerCase().includes('genus') || item.label.toLowerCase().includes('species') ? (
                 <span className="italic">{item.value}</span>
               ) : (

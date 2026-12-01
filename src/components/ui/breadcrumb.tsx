@@ -1,6 +1,7 @@
+import type * as React from 'react';
+
 import { Slot } from '@radix-ui/react-slot';
 import { ChevronRight, MoreHorizontal } from 'lucide-react';
-import type * as React from 'react';
 
 import { cn } from '@/lib/utils/cn';
 
@@ -12,7 +13,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol'>) {
   return (
     <ol
       className={cn(
-        'text-neutral-500 flex flex-wrap items-center gap-1.5 text-sm break-words sm:gap-2.5 dark:text-neutral-400',
+        'flex flex-wrap items-center gap-1.5 text-sm break-words text-neutral-500 sm:gap-2.5 dark:text-neutral-400',
         className,
       )}
       data-slot="breadcrumb-list"
@@ -36,7 +37,7 @@ function BreadcrumbLink({
 
   return (
     <Comp
-      className={cn('hover:text-neutral-950 transition-colors dark:hover:text-neutral-50', className)}
+      className={cn('transition-colors hover:text-neutral-950 dark:hover:text-neutral-50', className)}
       data-slot="breadcrumb-link"
       {...props}
     />
@@ -48,7 +49,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>) {
     <span
       aria-current="page"
       aria-disabled="true"
-      className={cn('text-neutral-950 font-normal dark:text-neutral-50', className)}
+      className={cn('font-normal text-neutral-950 dark:text-neutral-50', className)}
       data-slot="breadcrumb-page"
       role="link"
       {...props}

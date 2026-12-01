@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+
 import type { ClassificationInfo } from '@/types/ClassificationInfo';
 
 const CLASSIFICATION_ORDER = [

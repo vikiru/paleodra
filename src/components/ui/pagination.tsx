@@ -1,5 +1,7 @@
-import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from 'lucide-react';
 import type * as React from 'react';
+
+import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from 'lucide-react';
+
 import { type Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 
@@ -17,7 +19,7 @@ function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {
 function PaginationContent({ className, ...props }: React.ComponentProps<'ul'>) {
   return (
     <ul
-      className={cn('flex flex-row items-center gap-1 flex-wrap', className)}
+      className={cn('flex flex-row flex-wrap items-center gap-1', className)}
       data-slot="pagination-content"
       {...props}
     />
@@ -83,7 +85,7 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<'span'
   return (
     <span
       aria-hidden
-      className={cn('flex size-7 sm:size-9 items-center justify-center', className)}
+      className={cn('flex size-7 items-center justify-center sm:size-9', className)}
       data-slot="pagination-ellipsis"
       {...props}
     >

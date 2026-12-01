@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+
 import type { DinosaurImage } from '@/types/DinosaurImage';
 
 type ImageSectionProps = {
@@ -18,7 +19,7 @@ export function ImageSection({ image }: ImageSectionProps) {
   return (
     <section className="mt-12" id="image-section">
       <div className="overflow-hidden rounded-xl bg-white shadow-lg dark:bg-gray-800">
-        <div className="relative w-full max-w-full aspect-video max-h-120">
+        <div className="relative aspect-video max-h-120 w-full max-w-full">
           <Image
             alt={image?.title || ''}
             fill

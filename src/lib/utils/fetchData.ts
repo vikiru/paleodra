@@ -1,6 +1,7 @@
+import type { Dinosaur } from '@/types/Dinosaur';
+
 import { API_URL } from '@/config';
 import { pingApi } from '@/lib/utils/pingApi';
-import type { Dinosaur } from '@/types/Dinosaur';
 
 const MAX_PAGE = 24;
 export async function fetchData(): Promise<Dinosaur[]> {

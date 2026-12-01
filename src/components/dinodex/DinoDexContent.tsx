@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+
 import { DinoDexHeader } from '@/components/dinodex/DinoDexHeader';
 import { DinoResultsInfo } from '@/components/dinodex/DinoResultsInfo';
 import { DinoSearchControls } from '@/components/dinodex/DinoSearchControls';
@@ -18,7 +19,7 @@ export function DinoDexContent() {
   }, [resetFilters]);
 
   return (
-    <div className="w-full px-4 py-8 sm:px-6 lg:px-8 sm:py-12">
+    <div className="w-full px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <div className="mx-auto max-w-full">
         <DinoDexHeader />
 

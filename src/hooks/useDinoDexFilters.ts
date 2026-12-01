@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
+
+import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
+
 import { useDinosaurFilters } from '@/hooks/useDinosaurFilters';
 import { useDinoStore } from '@/store/dinoStore';
 import { useSearchStore } from '@/store/searchStore';
-import type { DinosaurMetadata } from '@/types/DinosaurMetadata';
 
 type DinoDexFilterData = {
   filteredDinosaurs: (DinosaurMetadata & { isUndiscovered: boolean })[];

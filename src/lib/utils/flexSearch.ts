@@ -1,4 +1,5 @@
 import { Document, type DocumentData, type Id } from 'flexsearch';
+
 import type { SearchIndex, SearchMatch } from '@/types/SearchIndex';
 
 type SearchResult = {

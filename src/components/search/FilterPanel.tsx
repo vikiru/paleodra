@@ -1,6 +1,7 @@
 'use client';
 
 import { memo } from 'react';
+
 import { DietFilter } from './DietFilter';
 import { LocomotionFilter } from './LocomotionFilter';
 

@@ -1,7 +1,10 @@
 import type { Document, DocumentData } from 'flexsearch';
+
 import { create } from 'zustand';
-import { createSearchIndex } from '@/lib/utils/flexSearch';
+
 import type { SearchIndex } from '@/types/SearchIndex';
+
+import { createSearchIndex } from '@/lib/utils/flexSearch';
 
 type SearchState = {
   searchQuery: string;

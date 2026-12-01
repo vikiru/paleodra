@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function DinoDexPage() {
   return (
-    <div className="min-h-screen bg-linear-to-b from-background to-background/80 dark:from-text/10 dark:to-text/5">
+    <div className="dark:from-text/10 dark:to-text/5 min-h-screen bg-linear-to-b from-background to-background/80">
       <DinoDexContent />
     </div>
   );
